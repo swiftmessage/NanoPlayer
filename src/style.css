@@ -94,6 +94,7 @@
 .nano-player svg {
   width: 21px;
   height: 21px;
+  flex-shrink: 0;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -192,6 +193,8 @@
   justify-content: center;
   width: 40px;
   height: 40px;
+  /* Host pages often style every button. Keep the fixed-size icon area intact. */
+  padding: 0;
   border: 0;
   border-radius: 10px;
   background: transparent;

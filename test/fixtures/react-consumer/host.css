@@ -1,0 +1,19 @@
+/* Reproduce the consuming application's global button styling, loaded AFTER the library. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #0f172a;
+}
+#root {
+  max-width: 1126px;
+  margin: 0 auto;
+}
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #e2e8f0;
+}

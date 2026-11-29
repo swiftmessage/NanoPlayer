@@ -1,30 +1,30 @@
-const d = (h, t, e) => Math.min(e, Math.max(t, Number(h) || 0));
-function c(h) {
-  const t = Math.max(0, Math.floor(h || 0));
+const g = (o, t, e) => Math.min(e, Math.max(t, Number(o) || 0));
+function p(o) {
+  const t = Math.max(0, Math.floor(o || 0));
   return t >= 3600 ? `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}` : `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 }
-function u(h) {
-  if (!h) return "";
-  const t = new URL(h, document.baseURI);
+function d(o) {
+  if (!o) return "";
+  const t = new URL(o, document.baseURI);
   if (!["http:", "https:", "blob:", "file:"].includes(t.protocol))
     throw new TypeError("Unsupported media URL protocol");
   return t.href;
 }
-function n(h, t, e) {
-  const i = document.createElement(h);
+function a(o, t, e) {
+  const i = document.createElement(o);
   return t && (i.className = t), e !== void 0 && (i.textContent = e), i;
 }
-function y(h, t) {
+function k(o, t) {
   const e = (i) => i.split(":").reduce((s, r) => s * 60 + Number(r), 0);
-  return h.replace(/\r/g, "").split(/\n\s*\n/).flatMap((i) => {
+  return o.replace(/\r/g, "").split(/\n\s*\n/).flatMap((i) => {
     const s = i.split(`
-`), r = s.findIndex((o) => o.includes(" --> "));
+`), r = s.findIndex((n) => n.includes(" --> "));
     if (r < 0 || !s[r + 1]) return [];
-    const [l, a] = s[r].split(" --> ").map((o) => e(o.trim().split(/\s/)[0])), [p, g] = s[r + 1].trim().split("#xywh=");
-    return Number.isFinite(l + a) ? [{ start: l, end: a, src: new URL(p, t).href, xywh: g?.split(",").map(Number) }] : [];
+    const [l, h] = s[r].split(" --> ").map((n) => e(n.trim().split(/\s/)[0])), [u, f] = s[r + 1].trim().split("#xywh=");
+    return Number.isFinite(l + h) ? [{ start: l, end: h, src: new URL(u, t).href, xywh: f?.split(",").map(Number) }] : [];
   });
 }
-const v = {
+const b = {
   play: "M9 5 20 12 9 19Z",
   pause: "M8 5v14M16 5v14",
   volume: "M11 5 6 9H3v6h3l5 4ZM15 8q5 4 0 8M18 5q8 7 0 14",
@@ -38,16 +38,17 @@ const v = {
   next: "m3 6 8 6-8 6Zm10 0 8 6-8 6Z",
   captions: "M3 5h18v14H3ZM10 9H7v6h3m8-6h-3v6h3"
 };
-function m(h) {
+function v(o) {
   const t = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   t.setAttribute("viewBox", "0 0 24 24"), t.setAttribute("aria-hidden", "true");
   const e = document.createElementNS(t.namespaceURI, "path");
-  return e.setAttribute("d", v[h] || v.play), t.append(e), t;
+  return e.setAttribute("d", b[o] || b.play), t.append(e), t;
 }
-const b = {
+const y = {
   src: "",
   name: "",
   theme: "dark",
+  language: "en",
   controls: !0,
   volume: 1,
   playbackRate: 1,
@@ -55,51 +56,151 @@ const b = {
   frameRate: 30,
   autoHide: 2500,
   playbackRates: [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4]
+}, w = {
+  en: {
+    player: "Video player",
+    playVideo: "Play video",
+    buffering: "Buffering",
+    retry: "Retry playback",
+    seek: "Seek",
+    play: "Play",
+    pause: "Pause",
+    mute: "Mute",
+    unmute: "Unmute",
+    volume: "Volume",
+    back: "Back 10 seconds",
+    settings: "Settings",
+    speed: "Playback speed",
+    quality: "Quality",
+    subtitles: "Subtitles",
+    audio: "Audio track",
+    chapter: "Chapter",
+    interval: "Seek interval",
+    seconds: "seconds",
+    repeat: "Repeat video",
+    restart: "Restart video",
+    toggleSubtitles: "Toggle subtitles",
+    pip: "Picture in picture",
+    fullscreen: "Fullscreen",
+    theater: "Theater mode",
+    off: "Off",
+    complete: "Playback complete",
+    failed: "This video could not be played. Check the source or try again.",
+    hlsUnavailable: "HLS is unavailable. Supply hls.js through the hls option.",
+    hlsFailed: "HLS playback failed"
+  },
+  ru: {
+    player: "Видеоплеер",
+    playVideo: "Воспроизвести видео",
+    buffering: "Загрузка",
+    retry: "Повторить попытку",
+    seek: "Перемотка",
+    play: "Воспроизвести",
+    pause: "Пауза",
+    mute: "Выключить звук",
+    unmute: "Включить звук",
+    volume: "Громкость",
+    back: "Назад на 10 секунд",
+    settings: "Настройки",
+    speed: "Скорость воспроизведения",
+    quality: "Качество",
+    subtitles: "Субтитры",
+    audio: "Аудиодорожка",
+    chapter: "Глава",
+    interval: "Шаг перемотки",
+    seconds: "секунд",
+    repeat: "Повторять видео",
+    restart: "Начать сначала",
+    toggleSubtitles: "Переключить субтитры",
+    pip: "Картинка в картинке",
+    fullscreen: "Полный экран",
+    theater: "Режим кинотеатра",
+    off: "Выключено",
+    complete: "Воспроизведение завершено",
+    failed: "Не удалось воспроизвести видео. Проверьте источник или попробуйте ещё раз.",
+    hlsUnavailable: "HLS недоступен. Передайте hls.js через параметр hls.",
+    hlsFailed: "Ошибка воспроизведения HLS"
+  }
 };
-class k {
+class S {
   constructor(t, e = {}) {
     if (this.container = typeof t == "string" ? document.querySelector(t) : t, !this.container) throw new Error("NanoPlayer: container not found");
-    this.options = { ...b, ...e }, this.listeners = [], this.events = /* @__PURE__ */ new Map(), this.plugins = /* @__PURE__ */ new Map(), this.sourceId = 0, this.playlistIndex = 0, this.wrapper = n("div", "nano-player"), this.wrapper.tabIndex = 0, this.wrapper.setAttribute("role", "region"), this.wrapper.setAttribute("aria-label", e.name || "Video player"), this.video = n("video"), this.video.playsInline = !0, this.video.preload = "metadata", this.wrapper.append(this.video), this.container.append(this.wrapper), this.buildUI(), this.bindEvents();
+    this.options = { ...y, ...e }, this.options.language = this.options.language === "ru" ? "ru" : "en", this.listeners = [], this.events = /* @__PURE__ */ new Map(), this.plugins = /* @__PURE__ */ new Map(), this.sourceId = 0, this.playlistIndex = 0, this.wrapper = a("div", "nano-player"), this.wrapper.tabIndex = 0, this.wrapper.setAttribute("role", "region"), this.wrapper.setAttribute("aria-label", e.name || this.t("player")), this.wrapper.lang = this.options.language, this.video = a("video"), this.video.playsInline = !0, this.video.preload = "metadata", this.wrapper.append(this.video), this.container.append(this.wrapper), this.buildUI(), this.bindEvents();
     try {
       this.updateOptions(this.options), (e.plugins || []).forEach((i) => this.use(i));
     } catch (i) {
       throw this.destroy(), i;
     }
   }
+  t(t) {
+    return w[this.options.language]?.[t] || w.en[t] || t;
+  }
+  setLanguage(t) {
+    const e = t === "ru" ? "ru" : "en";
+    this.options.language = e, this.languageInitialized = !0, this.wrapper.lang = e, this.wrapper.setAttribute("aria-label", this.options.name || this.t("player"));
+    const i = [
+      [this.bigPlay, "playVideo"],
+      [this.settingsBtn, "settings"],
+      [this.captionBtn, "toggleSubtitles"],
+      [this.pipBtn, "pip"],
+      [this.fullscreenBtn, "fullscreen"]
+    ];
+    for (const [n, c] of i)
+      n.title = this.t(c), n.setAttribute("aria-label", this.t(c));
+    const s = this.playBtn.nextElementSibling;
+    s && (s.title = this.t("back"), s.setAttribute("aria-label", this.t("back")));
+    const r = this.settingsBtn.nextElementSibling;
+    r && (r.title = this.t("theater"), r.setAttribute("aria-label", this.t("theater")));
+    const l = this.errorBox.querySelector("button");
+    l && (l.title = this.t("retry"), l.setAttribute("aria-label", this.t("retry")));
+    const h = this.settings.querySelector("button");
+    h && (h.title = this.t("restart"), h.setAttribute("aria-label", this.t("restart"))), this.spinner.setAttribute("aria-label", this.t("buffering")), this.progress.setAttribute("aria-label", this.t("seek")), this.volumeSlider.setAttribute("aria-label", this.t("volume")), this.playBtn.title = this.t(this.video.paused ? "play" : "pause"), this.playBtn.setAttribute("aria-label", this.playBtn.title), this.muteBtn.title = this.t(this.video.muted ? "unmute" : "mute"), this.muteBtn.setAttribute("aria-label", this.muteBtn.title);
+    const u = ["speed", "quality", "subtitles", "audio", "chapter", "interval"];
+    this.settings.querySelectorAll("label").forEach((n, c) => {
+      if (c < u.length) {
+        const m = n.querySelector("select");
+        m && (n.firstChild.textContent = this.t(u[c]), m.setAttribute("aria-label", this.t(u[c])));
+      } else n.contains(this.loopInput) && (n.firstChild.textContent = this.t("repeat"));
+    });
+    const f = this.skipSelect.value;
+    this.fillSelect(this.skipSelect, [5, 10, 30].map((n) => [n, `${n} ${this.t("seconds")}`])), this.skipSelect.value = f;
+    for (const n of this.captionSelect.options)
+      n.value === "-1" && (n.textContent = this.t("off"));
+  }
   listen(t, e, i, s) {
     t.addEventListener(e, i, s), this.listeners.push(() => t.removeEventListener(e, i, s));
   }
   button(t, e, i) {
-    const s = n("button", "nano-icon");
-    return s.type = "button", s.title = t, s.setAttribute("aria-label", t), s.append(m(e)), this.listen(s, "click", () => {
+    const s = a("button", "nano-icon");
+    return s.type = "button", s.title = t, s.dataset.nanoLabel = t, s.setAttribute("aria-label", t), s.append(v(e)), this.listen(s, "click", () => {
       Promise.resolve().then(i).catch((r) => this.showError(r));
     }), s;
   }
   buildUI() {
-    this.title = n("div", "nano-title"), this.bigPlay = this.button("Play video", "play", () => this.play()), this.bigPlay.classList.add("nano-big-play"), this.spinner = n("div", "nano-spinner"), this.spinner.setAttribute("aria-label", "Buffering"), this.feedback = n("div", "nano-feedback"), this.feedback.setAttribute("aria-live", "polite"), this.errorBox = n("div", "nano-error"), this.errorBox.hidden = !0, this.errorBox.setAttribute("role", "alert"), this.errorText = n("p"), this.errorBox.append(
+    this.title = a("div", "nano-title"), this.bigPlay = this.button(this.t("playVideo"), "play", () => this.play()), this.bigPlay.classList.add("nano-big-play"), this.spinner = a("div", "nano-spinner"), this.spinner.setAttribute("aria-label", this.t("buffering")), this.feedback = a("div", "nano-feedback"), this.feedback.setAttribute("aria-live", "polite"), this.errorBox = a("div", "nano-error"), this.errorBox.hidden = !0, this.errorBox.setAttribute("role", "alert"), this.errorText = a("p"), this.errorBox.append(
       this.errorText,
-      this.button("Retry playback", "restart", () => this.retry())
-    ), this.controls = n("div", "nano-controls"), this.timeline = n("div", "nano-timeline"), this.buffered = n("div", "nano-buffered"), this.markers = n("div", "nano-chapters"), this.progress = n("input", "nano-progress"), Object.assign(this.progress, { type: "range", min: "0", max: "1000", step: "1", value: "0" }), this.progress.setAttribute("aria-label", "Seek"), this.preview = n("div", "nano-preview"), this.preview.hidden = !0, this.previewImage = n("div", "nano-preview-image"), this.previewTime = n("span"), this.preview.append(this.previewImage, this.previewTime), this.timeline.append(this.buffered, this.markers, this.progress, this.preview);
-    const t = n("div", "nano-row"), e = n("div", "nano-left"), i = n("div", "nano-right");
-    this.playBtn = this.button("Play", "play", () => this.togglePlay()), this.muteBtn = this.button("Mute", "volume", () => this.toggleMute()), this.volumeSlider = n("input", "nano-volume"), Object.assign(this.volumeSlider, { type: "range", min: "0", max: "1", step: ".01" }), this.volumeSlider.setAttribute("aria-label", "Volume"), this.timeDisplay = n("span", "nano-time", "0:00 / 0:00"), e.append(
+      this.button(this.t("retry"), "restart", () => this.retry())
+    ), this.controls = a("div", "nano-controls"), this.timeline = a("div", "nano-timeline"), this.buffered = a("div", "nano-buffered"), this.markers = a("div", "nano-chapters"), this.progress = a("input", "nano-progress"), Object.assign(this.progress, { type: "range", min: "0", max: "1000", step: "1", value: "0" }), this.progress.setAttribute("aria-label", this.t("seek")), this.preview = a("div", "nano-preview"), this.preview.hidden = !0, this.previewImage = a("div", "nano-preview-image"), this.previewTime = a("span"), this.preview.append(this.previewImage, this.previewTime), this.timeline.append(this.buffered, this.markers, this.progress, this.preview);
+    const t = a("div", "nano-row"), e = a("div", "nano-left"), i = a("div", "nano-right");
+    this.playBtn = this.button(this.t("play"), "play", () => this.togglePlay()), this.muteBtn = this.button(this.t("mute"), "volume", () => this.toggleMute()), this.volumeSlider = a("input", "nano-volume"), Object.assign(this.volumeSlider, { type: "range", min: "0", max: "1", step: ".01" }), this.volumeSlider.setAttribute("aria-label", this.t("volume")), this.timeDisplay = a("span", "nano-time", "0:00 / 0:00"), e.append(
       this.playBtn,
-      this.button("Back 10 seconds", "back", () => this.skip(-10)),
+      this.button(this.t("back"), "back", () => this.skip(-10)),
       this.muteBtn,
       this.volumeSlider,
       this.timeDisplay
-    ), this.settingsBtn = this.button("Settings", "settings", () => this.toggleSettings()), this.settingsBtn.setAttribute("aria-expanded", "false"), this.settings = n("div", "nano-settings"), this.settings.hidden = !0, this.speedSelect = this.select("Playback speed", (r) => this.setPlaybackRate(r)), this.qualitySelect = this.select("Quality", (r) => this.setQuality(Number(r))), this.captionSelect = this.select("Subtitles", (r) => this.setSubtitle(Number(r))), this.audioSelect = this.select("Audio track", (r) => this.setAudioTrack(Number(r))), this.chapterSelect = this.select("Chapter", (r) => this.seek(Number(r))), this.skipSelect = this.select("Seek interval", (r) => {
+    ), this.settingsBtn = this.button(this.t("settings"), "settings", () => this.toggleSettings()), this.settingsBtn.setAttribute("aria-expanded", "false"), this.settings = a("div", "nano-settings"), this.settings.hidden = !0, this.speedSelect = this.select(this.t("speed"), (r) => this.setPlaybackRate(r)), this.qualitySelect = this.select(this.t("quality"), (r) => this.setQuality(Number(r))), this.captionSelect = this.select(this.t("subtitles"), (r) => this.setSubtitle(Number(r))), this.audioSelect = this.select(this.t("audio"), (r) => this.setAudioTrack(Number(r))), this.chapterSelect = this.select(this.t("chapter"), (r) => this.seek(Number(r))), this.skipSelect = this.select(this.t("interval"), (r) => {
       this.options.seekStep = Number(r);
     }), this.fillSelect(
       this.skipSelect,
-      [5, 10, 30].map((r) => [r, `${r} seconds`])
-    ), this.loopInput = n("input"), this.loopInput.type = "checkbox";
-    const s = n("label", "", "Repeat video");
+      [5, 10, 30].map((r) => [r, `${r} ${this.t("seconds")}`])
+    ), this.loopInput = a("input"), this.loopInput.type = "checkbox";
+    const s = a("label", "", this.t("repeat"));
     s.append(this.loopInput), this.settings.append(s), this.listen(this.loopInput, "change", () => {
       this.video.loop = this.loopInput.checked;
-    }), this.settings.append(this.button("Restart video", "restart", () => this.restart())), this.captionBtn = this.button("Toggle subtitles", "captions", () => this.toggleSubtitles()), this.pipBtn = this.button("Picture in picture", "pip", () => this.togglePiP()), this.fullscreenBtn = this.button("Fullscreen", "fullscreen", () => this.toggleFullscreen()), i.append(
+    }), this.settings.append(this.button(this.t("restart"), "restart", () => this.restart())), this.captionBtn = this.button(this.t("toggleSubtitles"), "captions", () => this.toggleSubtitles()), this.pipBtn = this.button(this.t("pip"), "pip", () => this.togglePiP()), this.fullscreenBtn = this.button(this.t("fullscreen"), "fullscreen", () => this.toggleFullscreen()), i.append(
       this.captionBtn,
       this.settingsBtn,
-      this.button("Theater mode", "theater", () => this.toggleTheater()),
+      this.button(this.t("theater"), "theater", () => this.toggleTheater()),
       this.pipBtn,
       this.fullscreenBtn
     ), t.append(e, i), this.controls.append(this.timeline, t, this.settings), this.wrapper.append(
@@ -112,7 +213,7 @@ class k {
     ), this.pipBtn.hidden = !document.pictureInPictureEnabled || !this.video.requestPictureInPicture, this.fullscreenBtn.hidden = !(this.wrapper.requestFullscreen && document.fullscreenEnabled !== !1) && !this.video.webkitEnterFullscreen;
   }
   select(t, e) {
-    const i = n("label", "", t), s = n("select");
+    const i = a("label", "", t), s = a("select");
     return s.setAttribute("aria-label", t), i.append(s), this.settings.append(i), this.listen(s, "change", () => {
       try {
         e(s.value);
@@ -124,7 +225,7 @@ class k {
   fillSelect(t, e) {
     t.replaceChildren(
       ...e.map(([i, s]) => {
-        const r = n("option", "", s);
+        const r = a("option", "", s);
         return r.value = String(i), r;
       })
     );
@@ -148,7 +249,7 @@ class k {
       "seeked"
     ])
       this.listen(t, e, () => {
-        if (this.wrapper.classList.toggle("is-playing", !t.paused && !t.ended), ["waiting", "seeking"].includes(e) && this.wrapper.classList.add("is-loading"), ["playing", "canplay", "seeked", "pause", "ended"].includes(e) && this.wrapper.classList.remove("is-loading"), this.playBtn.replaceChildren(m(t.paused ? "play" : "pause")), this.playBtn.setAttribute("aria-label", t.paused ? "Play" : "Pause"), this.bigPlay.tabIndex = t.paused ? 0 : -1, this.bigPlay.setAttribute("aria-hidden", String(!t.paused)), this.volumeSlider.value = String(t.muted ? 0 : t.volume), this.muteBtn.replaceChildren(m(t.muted || !t.volume ? "mute" : "volume")), this.muteBtn.setAttribute("aria-label", t.muted ? "Unmute" : "Mute"), this.speedSelect.value = String(t.playbackRate), this.updateTime(), e === "volumechange" && this.options.persistVolume)
+        if (this.wrapper.classList.toggle("is-playing", !t.paused && !t.ended), ["waiting", "seeking"].includes(e) && this.wrapper.classList.add("is-loading"), ["playing", "canplay", "seeked", "pause", "ended"].includes(e) && this.wrapper.classList.remove("is-loading"), this.playBtn.replaceChildren(v(t.paused ? "play" : "pause")), this.playBtn.setAttribute("aria-label", t.paused ? this.t("play") : this.t("pause")), this.bigPlay.tabIndex = t.paused ? 0 : -1, this.bigPlay.setAttribute("aria-hidden", String(!t.paused)), this.volumeSlider.value = String(t.muted ? 0 : t.volume), this.muteBtn.replaceChildren(v(t.muted || !t.volume ? "mute" : "volume")), this.muteBtn.setAttribute("aria-label", t.muted ? this.t("unmute") : this.t("mute")), this.speedSelect.value = String(t.playbackRate), this.updateTime(), e === "volumechange" && this.options.persistVolume)
           try {
             localStorage.setItem("nanoplayer-volume", String(t.volume));
           } catch {
@@ -156,14 +257,14 @@ class k {
         e === "play" && (this.wake(), this.animateProgress()), e === "playing" && (this.errorBox.hidden = !0, this.wrapper.classList.remove("has-error")), (e === "pause" || e === "ended") && cancelAnimationFrame(this.animationFrame), e === "loadedmetadata" && this.refreshAudio(), this.emit(
           e,
           e === "timeupdate" ? t.currentTime : e === "volumechange" ? t.volume : e === "ratechange" ? t.playbackRate : void 0
-        ), e === "ended" && (this.announce("Playback complete"), t.loop || this.next());
+        ), e === "ended" && (this.announce(this.t("complete")), t.loop || this.next());
       });
     this.listen(
       t,
       "error",
       () => this.showError(
         new Error(
-          t.error?.message || "This video could not be played. Check the source or try again."
+          t.error?.message || this.t("failed")
         )
       )
     ), this.listen(
@@ -246,29 +347,29 @@ class k {
   }
   updateTime() {
     const t = Number.isFinite(this.video.duration) ? this.video.duration : 0, e = this.video.currentTime || 0;
-    this.progress.disabled = !t, this.progress.value = String(t ? e / t * 1e3 : 0), this.progress.style.setProperty("--progress", `${t ? e / t * 100 : 0}%`), this.progress.setAttribute("aria-valuetext", `${c(e)} of ${c(t)}`), this.timeDisplay.textContent = `${c(e)} / ${t ? c(t) : "–:––"}`, this.buffered.replaceChildren();
+    this.progress.disabled = !t, this.progress.value = String(t ? e / t * 1e3 : 0), this.progress.style.setProperty("--progress", `${t ? e / t * 100 : 0}%`), this.progress.setAttribute("aria-valuetext", `${p(e)} of ${p(t)}`), this.timeDisplay.textContent = `${p(e)} / ${t ? p(t) : "–:––"}`, this.buffered.replaceChildren();
     for (let i = 0; t && i < this.video.buffered.length; i++) {
-      const s = n("span");
+      const s = a("span");
       s.style.left = `${this.video.buffered.start(i) / t * 100}%`, s.style.width = `${(this.video.buffered.end(i) - this.video.buffered.start(i)) / t * 100}%`, this.buffered.append(s);
     }
     this.markers.replaceChildren(
       ...(this.options.chapters || []).map((i) => {
-        const s = n("span");
+        const s = a("span");
         return s.style.left = `${t ? i.time / t * 100 : 0}%`, s.title = i.title, s;
       })
     );
   }
   showPreview(t) {
     if (!Number.isFinite(this.video.duration)) return;
-    const e = this.timeline.getBoundingClientRect(), i = d((t.clientX - e.left) / e.width, 0, 1), s = i * this.video.duration;
-    this.preview.hidden = !1, this.preview.style.left = `${d(i * 100, 15, 85)}%`;
-    const r = [...this.options.chapters || []].reverse().find((a) => a.time <= s);
-    this.previewTime.textContent = `${c(s)}${r ? ` · ${r.title}` : ""}`;
-    const l = this.thumbnails?.find((a) => a.start <= s && a.end > s);
+    const e = this.timeline.getBoundingClientRect(), i = g((t.clientX - e.left) / e.width, 0, 1), s = i * this.video.duration;
+    this.preview.hidden = !1, this.preview.style.left = `${g(i * 100, 15, 85)}%`;
+    const r = [...this.options.chapters || []].reverse().find((h) => h.time <= s);
+    this.previewTime.textContent = `${p(s)}${r ? ` · ${r.title}` : ""}`;
+    const l = this.thumbnails?.find((h) => h.start <= s && h.end > s);
     if (this.previewImage.hidden = !l, l) {
-      this.previewImage.style.backgroundImage = `url(${JSON.stringify(u(l.src))})`;
-      const a = l.xywh;
-      this.previewImage.style.width = `${a?.[2] || 160}px`, this.previewImage.style.height = `${a?.[3] || 90}px`, this.previewImage.style.backgroundPosition = a ? `-${a[0]}px -${a[1]}px` : "center", this.previewImage.style.backgroundSize = a ? "auto" : "cover";
+      this.previewImage.style.backgroundImage = `url(${JSON.stringify(d(l.src))})`;
+      const h = l.xywh;
+      this.previewImage.style.width = `${h?.[2] || 160}px`, this.previewImage.style.height = `${h?.[3] || 90}px`, this.previewImage.style.backgroundPosition = h ? `-${h[0]}px -${h[1]}px` : "center", this.previewImage.style.backgroundSize = h ? "auto" : "cover";
     }
   }
   async loadThumbnails(t) {
@@ -280,10 +381,10 @@ class k {
     const e = new AbortController();
     this.thumbnailAbort = e;
     try {
-      const i = u(t), s = await fetch(i, { signal: e.signal });
+      const i = d(t), s = await fetch(i, { signal: e.signal });
       if (!s.ok) throw new Error("Thumbnail VTT could not be loaded");
       const r = await s.text();
-      e.signal.aborted || (this.thumbnails = y(r, i));
+      e.signal.aborted || (this.thumbnails = k(r, i));
     } catch (i) {
       i.name !== "AbortError" && this.emit("warning", i);
     }
@@ -292,13 +393,13 @@ class k {
     t = Object.fromEntries(
       Object.entries(t).map(([s, r]) => [
         s,
-        r === void 0 ? b[s] : r
+        r === void 0 ? y[s] : r
       ])
     );
     const e = this.options;
-    this.options = { ...e, ...t };
+    this.options = { ...e, ...t }, "language" in t && this.setLanguage(t.language);
     const i = this.options;
-    if (this.wrapper.dataset.theme = i.theme, this.title.textContent = i.name || "", this.controls.hidden = i.controls === !1, this.bigPlay.hidden = i.controls === !1, this.video.autoplay = !!i.autoplay, this.video.loop = !!i.loop, this.loopInput.checked = !!i.loop, this.video.poster = u(i.poster || ""), "muted" in t && (this.video.muted = !!i.muted), "volume" in t) {
+    if (this.wrapper.dataset.theme = i.theme, this.title.textContent = i.name || "", this.controls.hidden = i.controls === !1, this.bigPlay.hidden = i.controls === !1, this.video.autoplay = !!i.autoplay, this.video.loop = !!i.loop, this.loopInput.checked = !!i.loop, this.video.poster = d(i.poster || ""), "muted" in t && (this.video.muted = !!i.muted), "volume" in t) {
       let s = i.volume;
       if (i.persistVolume && !this.initialized)
         try {
@@ -329,15 +430,15 @@ class k {
   }
   setTracks(t) {
     this.video.querySelectorAll("track").forEach((e) => e.remove()), t.forEach((e) => {
-      const i = n("track");
+      const i = a("track");
       Object.assign(i, {
         kind: "subtitles",
         label: e.label,
         srclang: e.srclang,
-        src: u(e.src),
+        src: d(e.src),
         default: !!e.default
       }), this.video.append(i);
-    }), this.fillSelect(this.captionSelect, [[-1, "Off"], ...t.map((e, i) => [i, e.label])]), this.captionSelect.value = String(t.findIndex((e) => e.default)), this.captionBtn.hidden = !t.length, this.captionSelect.parentElement.hidden = !t.length;
+    }), this.fillSelect(this.captionSelect, [[-1, this.t("off")], ...t.map((e, i) => [i, e.label])]), this.captionSelect.value = String(t.findIndex((e) => e.default)), this.captionBtn.hidden = !t.length, this.captionSelect.parentElement.hidden = !t.length;
   }
   setSubtitle(t) {
     Array.from(this.video.textTracks).forEach((e, i) => {
@@ -360,23 +461,23 @@ class k {
     }), this.audioSelect.value = String(t);
   }
   setSource(t, { preserveTime: e = !1 } = {}) {
-    const i = typeof t == "string" ? { src: t } : t, s = u(i.src), r = !this.video.paused, l = e ? this.video.currentTime : 0, a = ++this.sourceId;
-    this.sourceCleanup?.(), this.hls?.destroy(), this.hls = null, this.source = i, this.errorBox.hidden = !0, this.wrapper.classList.remove("has-error", "is-loading"), i.poster !== void 0 && (this.video.poster = u(i.poster)), i.tracks && this.setTracks(i.tracks);
-    const p = () => {
-      a === this.sourceId && (l && this.seek(l), (r || this.options.autoplay) && this.play().catch((o) => {
-        o.name !== "NotAllowedError" && a === this.sourceId && this.showError(o);
+    const i = typeof t == "string" ? { src: t } : t, s = d(i.src), r = !this.video.paused, l = e ? this.video.currentTime : 0, h = ++this.sourceId;
+    this.sourceCleanup?.(), this.hls?.destroy(), this.hls = null, this.source = i, this.errorBox.hidden = !0, this.wrapper.classList.remove("has-error", "is-loading"), i.poster !== void 0 && (this.video.poster = d(i.poster)), i.tracks && this.setTracks(i.tracks);
+    const u = () => {
+      h === this.sourceId && (l && this.seek(l), (r || this.options.autoplay) && this.play().catch((n) => {
+        n.name !== "NotAllowedError" && h === this.sourceId && this.showError(n);
       }));
     };
-    if (this.video.addEventListener("loadedmetadata", p, { once: !0 }), this.sourceCleanup = () => this.video.removeEventListener("loadedmetadata", p), (/\.m3u8(?:$|[?#])/i.test(s) || /mpegurl/i.test(i.type || "")) && !this.video.canPlayType("application/vnd.apple.mpegurl")) {
-      const o = this.options.hls;
-      if (!o?.isSupported()) {
-        this.showError(new Error("HLS is unavailable. Supply hls.js through the hls option."));
+    if (this.video.addEventListener("loadedmetadata", u, { once: !0 }), this.sourceCleanup = () => this.video.removeEventListener("loadedmetadata", u), (/\.m3u8(?:$|[?#])/i.test(s) || /mpegurl/i.test(i.type || "")) && !this.video.canPlayType("application/vnd.apple.mpegurl")) {
+      const n = this.options.hls;
+      if (!n?.isSupported()) {
+        this.showError(new Error(this.t("hlsUnavailable")));
         return;
       }
-      this.video.removeAttribute("src"), this.video.load(), this.hls = new o(), this.hls.attachMedia(this.video), this.hls.loadSource(s), this.hls.on(o.Events.ERROR, (w, f) => {
-        f.fatal && a === this.sourceId && this.showError(new Error(f.details || "HLS playback failed"));
-      }), this.hls.on(o.Events.MANIFEST_PARSED, () => {
-        a === this.sourceId && this.refreshAudio();
+      this.video.removeAttribute("src"), this.video.load(), this.hls = new n(), this.hls.attachMedia(this.video), this.hls.loadSource(s), this.hls.on(n.Events.ERROR, (c, m) => {
+        m.fatal && h === this.sourceId && this.showError(new Error(m.details || this.t("hlsFailed")));
+      }), this.hls.on(n.Events.MANIFEST_PARSED, () => {
+        h === this.sourceId && this.refreshAudio();
       });
     } else
       this.video.src = s, this.video.load();
@@ -396,7 +497,7 @@ class k {
     this.video.paused ? await this.play() : this.pause();
   }
   seek(t) {
-    Number.isFinite(Number(t)) && (this.video.currentTime = d(
+    Number.isFinite(Number(t)) && (this.video.currentTime = g(
       t,
       0,
       Number.isFinite(this.video.duration) ? this.video.duration : Number.MAX_SAFE_INTEGER
@@ -409,10 +510,10 @@ class k {
     this.video.paused && this.seek(this.video.currentTime + t / (this.options.frameRate || 30));
   }
   setVolume(t) {
-    this.video.volume = d(t, 0, 1);
+    this.video.volume = g(t, 0, 1);
   }
   setPlaybackRate(t) {
-    this.video.defaultPlaybackRate = d(t, 0.25, 4), this.video.playbackRate = this.video.defaultPlaybackRate;
+    this.video.defaultPlaybackRate = g(t, 0.25, 4), this.video.playbackRate = this.video.defaultPlaybackRate;
   }
   toggleMute() {
     this.video.muted = !this.video.muted;
@@ -444,7 +545,7 @@ class k {
     return this.emit("theaterchange", t), t;
   }
   formatTime(t) {
-    return c(t);
+    return p(t);
   }
   on(t, e) {
     return this.events.has(t) || this.events.set(t, /* @__PURE__ */ new Set()), this.events.get(t).add(e), this;
@@ -484,5 +585,5 @@ class k {
   }
 }
 export {
-  k as default
+  S as default
 };
