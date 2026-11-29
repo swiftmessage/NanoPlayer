@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1026,50:176BDB,100:8B5CF6&height=180&section=header&text=NanoPlayer%202.0.1&fontSize=42&fontColor=ffffff&animation=fadeIn" alt="NanoPlayer 2.0.2" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1026,50:176BDB,100:8B5CF6&height=180&section=header&text=NanoPlayer%202.0.2&fontSize=42&fontColor=ffffff&animation=fadeIn" alt="NanoPlayer 2.0.2" />
 
 ### 🎬 Small player. Big atmosphere.
 
