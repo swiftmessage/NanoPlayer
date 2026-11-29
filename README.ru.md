@@ -1,10 +1,10 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1026,50:176BDB,100:8B5CF6&height=180&section=header&text=NanoPlayer%202.0.1&fontSize=42&fontColor=ffffff&animation=fadeIn" alt="NanoPlayer 2.0.1" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1026,50:176BDB,100:8B5CF6&height=180&section=header&text=NanoPlayer%202.0.2&fontSize=42&fontColor=ffffff&animation=fadeIn" alt="NanoPlayer 2.0.2" />
 
 ### 🎬 Маленький плеер. Большие возможности.
 
-Современный HTML5-видеоплеер на JavaScript с отдельным React-адаптером, шестью темами и расширяемым API.
+Современный HTML5-видеоплеер на JavaScript с отдельным React-адаптером, шестью темами, русским и английским интерфейсом и расширяемым API.
 
 [![npm](https://img.shields.io/npm/v/nanoplayer?style=for-the-badge&logo=npm)](https://www.npmjs.com/package/nanoplayer)
 [![License](https://img.shields.io/badge/license-Apache--2.0-8B5CF6?style=for-the-badge)](LICENSE)
@@ -15,7 +15,7 @@
 
 </div>
 
-> **NanoPlayer 2.0.1 готов в исходном коде проекта.** Перед установкой через npm проверьте, что версия `2.0.1` действительно опубликована и включает новые функции: `npm view nanoplayer@2.0.1 version`. Наличие версии в реестре само по себе не подтверждает наличие React-адаптера; проверьте содержимое пакета.
+> **NanoPlayer 2.0.2 готов в исходном коде проекта.** Перед установкой через npm проверьте, что версия `2.0.2` действительно опубликована и включает новые функции: `npm view nanoplayer@2.0.2 version`. Наличие версии в реестре само по себе не подтверждает наличие React-адаптера или локализации; проверьте содержимое пакета.
 
 ## 🖼️ Предпросмотр
 
@@ -24,6 +24,7 @@
 ## ✨ Возможности
 
 - 🎨 Шесть тем: `dark`, `light`, `midnight`, `ocean`, `purple`, `gold`.
+- 🌍 Русский (`ru`) и английский (`en`) языки интерфейса с возможностью переключения без перезапуска видео.
 - ▶️ Воспроизведение, пауза, перемотка, повтор, плейлисты и скорость 0.25–4×.
 - 📈 Буферизация, главы, предпросмотр времени и необязательные миниатюры WebVTT.
 - 🔊 Громкость, отключение звука и поддерживаемые браузером аудиодорожки.
@@ -32,21 +33,110 @@
 - ⌨️ Клавиатурное и сенсорное управление, состояния загрузки и ошибок.
 - ⚛️ React 18+, TypeScript, ESM, UMD, CommonJS и API плагинов.
 
-## 📦 Как скачать и установить NanoPlayer 2.0.1
+## 🌍 Языки интерфейса — русский и английский
+
+NanoPlayer 2.0.2 поддерживает **два языка интерфейса**:
+
+| Значение параметра | Язык |
+| --- | --- |
+| `language: 'ru'` | 🇷🇺 Русский |
+| `language: 'en'` | 🇬🇧 Английский (по умолчанию) |
+
+**Язык выбирает сайт, который встраивает плеер.** Для этого при создании NanoPlayer передаётся параметр `language`. Переводятся элементы управления, настройки, подсказки и подписи доступности. Язык интерфейса **не переводит субтитры и не меняет аудиодорожку**.
+
+### 🇷🇺 Включить русский язык
+
+```js
+import NanoPlayer from 'nanoplayer';
+import 'nanoplayer/dist/nanoplayer.css';
+
+const player = new NanoPlayer('#player', {
+  src: '/video.mp4',
+  poster: '/poster.jpg',
+  theme: 'dark',
+  language: 'ru'
+});
+```
+
+### 🇬🇧 Включить английский язык
+
+```js
+const player = new NanoPlayer('#player', {
+  src: '/video.mp4',
+  language: 'en'
+});
+```
+
+Если `language` не указан, используется английский интерфейс.
+
+### 🔄 Изменить язык без перезагрузки
+
+Язык можно изменить у уже созданного плеера, не пересоздавая его и не прерывая воспроизведение:
+
+```js
+player.setLanguage('ru'); // Русский
+player.setLanguage('en'); // English
+```
+
+Также можно передать язык через обновление параметров:
+
+```js
+player.updateOptions({ language: 'ru' });
+```
+
+### ⚛️ Язык в React
+
+```jsx
+import { NanoPlayer } from 'nanoplayer/react';
+import 'nanoplayer/dist/nanoplayer.css';
+
+export default function App() {
+  return (
+    <NanoPlayer
+      src="/video.mp4"
+      theme="ocean"
+      language="ru"
+    />
+  );
+}
+```
+
+### 🌐 Синхронизация языка сайта и плеера
+
+Если у сайта есть переключатель языка, его можно связать с NanoPlayer. Например, для элемента `<select id="language">`:
+
+```html
+<select id="language" aria-label="Язык сайта">
+  <option value="ru">Русский</option>
+  <option value="en">English</option>
+</select>
+```
+
+```js
+document.querySelector('#language').addEventListener('change', event => {
+  player.setLanguage(event.target.value);
+});
+```
+
+В демонстрационной странице NanoPlayer переключатель **EN / RU** в шапке одновременно меняет язык сайта и встроенного плеера. Выбранный язык сохраняется после обновления страницы.
+
+> **Важно:** поддержка `language`, `setLanguage()` и `updateOptions({ language })` доступна только в сборках NanoPlayer, в которые включена локализация. Перед использованием через npm или CDN проверьте опубликованный пакет.
+
+## 📦 Как скачать и установить NanoPlayer 2.0.2
 
 ### Вариант 1 — npm
 
 После подтверждения публикации нужной сборки:
 
 ```bash
-npm install nanoplayer@2.0.1
+npm install nanoplayer@2.0.2
 ```
 
 Проверить опубликованную версию:
 
 ```bash
 npm view nanoplayer version
-npm view nanoplayer@2.0.1 dist.tarball
+npm view nanoplayer@2.0.2 dist.tarball
 ```
 
 ### Вариант 2 — исходный код GitHub
@@ -58,7 +148,7 @@ npm install
 npm run build
 ```
 
-Чтобы получить **именно код релиза 2.0.1**, выберите тег или ветку с этим релизом, если они созданы. Иначе клонируется текущая основная ветка.
+Чтобы получить **именно код релиза 2.0.2**, выберите тег или ветку с этим релизом, если они созданы. Иначе клонируется текущая основная ветка.
 
 ### Вариант 3 — локальный npm-архив
 
@@ -72,7 +162,7 @@ npm pack
 Затем в своём приложении:
 
 ```bash
-npm install /путь/к/nanoplayer-2.0.1.tgz
+npm install /путь/к/nanoplayer-2.0.2.tgz
 ```
 
 ## ⚡ Vanilla JavaScript
@@ -85,10 +175,12 @@ const player = new NanoPlayer('#player', {
   src: '/video.mp4',
   poster: '/poster.jpg',
   theme: 'midnight',
+  language: 'ru',
   autoplay: false
 });
 
 player.on('play', () => console.log('Воспроизведение'));
+
 // При удалении компонента страницы:
 player.destroy();
 ```
@@ -107,6 +199,7 @@ export default function App() {
       src="/video.mp4"
       poster="/poster.jpg"
       theme="ocean"
+      language="ru"
       controls
       onPlay={() => console.log('Play')}
     />
@@ -118,18 +211,22 @@ export default function App() {
 
 ## 🌐 CDN — без сборщика
 
-Если опубликованный архив `2.0.1` содержит соответствующие файлы `dist/`:
+Если опубликованный архив `2.0.2` содержит соответствующие файлы `dist/`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.1/dist/nanoplayer.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.2/dist/nanoplayer.css">
 <div id="player"></div>
-<script src="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.1/dist/nanoplayer.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.2/dist/nanoplayer.umd.js"></script>
 <script>
-  new NanoPlayer('#player', { src: '/video.mp4', theme: 'dark' });
+  new NanoPlayer('#player', {
+    src: '/video.mp4',
+    theme: 'dark',
+    language: 'ru'
+  });
 </script>
 ```
 
-ESM: `https://cdn.jsdelivr.net/npm/nanoplayer@2.0.1/dist/nanoplayer.es.js`.
+ESM: `https://cdn.jsdelivr.net/npm/nanoplayer@2.0.2/dist/nanoplayer.es.js`.
 
 Если новая сборка ещё не опубликована, используйте локальные `dist/nanoplayer.css` и `dist/nanoplayer.umd.js` после `npm run build`.
 
@@ -168,9 +265,18 @@ npm pack --dry-run
 
 Демонстрационная страница запускается локально через `npm run dev`. Сборка демо создаётся командой `npm run build:demo`.
 
+Чтобы проверить локализацию вручную, откройте демо, переключите **EN / RU** в шапке и убедитесь, что язык кнопок и настроек плеера также изменился.
+
 ## 🔌 API и расширение
 
-Методы: `play`, `pause`, `togglePlay`, `seek`, `skip`, `setVolume`, `setPlaybackRate`, `setSource`, `setQuality`, `setSubtitle`, `next`, `restart`, `destroy`.
+Основные методы: `play`, `pause`, `togglePlay`, `seek`, `skip`, `setVolume`, `setPlaybackRate`, `setSource`, `setQuality`, `setSubtitle`, `setLanguage`, `updateOptions`, `next`, `restart`, `destroy`.
+
+Пример переключения языка через API:
+
+```js
+player.setLanguage('ru');
+player.updateOptions({ language: 'en' });
+```
 
 Подписка на события:
 
@@ -183,6 +289,8 @@ player.on('timeupdate', seconds => console.log(seconds));
 ## ⚠️ Ограничения
 
 HLS без нативной поддержки требует `hls.js`. Автовоспроизведение зависит от браузера. Покадровая перемотка приблизительная. Реальные Safari/iOS, HLS-потоки и доступность аудиодорожек нужно проверять на устройствах. Демо использует внешние видео.
+
+Локализация переводит интерфейс NanoPlayer, но не содержимое видео, субтитры и тексты самого сайта. Для синхронизации с языком сайта нужно передавать `language` или вызывать `setLanguage()`.
 
 ## 📚 Документация
 
