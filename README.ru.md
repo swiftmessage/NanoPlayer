@@ -13,6 +13,8 @@
 
 [**English**](README.md) · **Русский**
 
+[![Открыть демо](https://img.shields.io/badge/▶_Открыть_демо-176BDB?style=for-the-badge&logo=githubpages&logoColor=white)](https://swiftmessage.github.io/NanoPlayer/)
+
 </div>
 
 > **NanoPlayer 2.0.2 готов в исходном коде проекта.** Перед установкой через npm проверьте, что версия `2.0.2` действительно опубликована и включает новые функции: `npm view nanoplayer@2.0.2 version`. Наличие версии в реестре само по себе не подтверждает наличие React-адаптера или локализации; проверьте содержимое пакета.
