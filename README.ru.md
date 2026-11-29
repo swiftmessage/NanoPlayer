@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1026,50:176BDB,100:8B5CF6&height=180&section=header&text=NanoPlayer%202.0.2&fontSize=42&fontColor=ffffff&animation=fadeIn" alt="NanoPlayer 2.0.2" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1026,50:176BDB,100:8B5CF6&height=180&section=header&text=NanoPlayer%202.0.3&fontSize=42&fontColor=ffffff&animation=fadeIn" alt="NanoPlayer 2.0.3" />
 
 ### 🎬 Маленький плеер. Большие возможности.
 
@@ -17,7 +17,7 @@
 
 </div>
 
-> **NanoPlayer 2.0.2 готов в исходном коде проекта.** Перед установкой через npm проверьте, что версия `2.0.2` действительно опубликована и включает новые функции: `npm view nanoplayer@2.0.2 version`. Наличие версии в реестре само по себе не подтверждает наличие React-адаптера или локализации; проверьте содержимое пакета.
+> **NanoPlayer 2.0.3 готов в исходном коде проекта.** Перед установкой через npm проверьте, что версия `2.0.3` действительно опубликована и включает новые функции: `npm view nanoplayer@2.0.3 version`. Наличие версии в реестре само по себе не подтверждает наличие React-адаптера или локализации; проверьте содержимое пакета.
 
 ## 🖼️ Предпросмотр
 
@@ -37,7 +37,7 @@
 
 ## 🌍 Языки интерфейса — русский и английский
 
-NanoPlayer 2.0.2 поддерживает **два языка интерфейса**:
+NanoPlayer 2.0.3 поддерживает **два языка интерфейса**:
 
 | Значение параметра | Язык |
 | --- | --- |
@@ -124,21 +124,21 @@ document.querySelector('#language').addEventListener('change', event => {
 
 > **Важно:** поддержка `language`, `setLanguage()` и `updateOptions({ language })` доступна только в сборках NanoPlayer, в которые включена локализация. Перед использованием через npm или CDN проверьте опубликованный пакет.
 
-## 📦 Как скачать и установить NanoPlayer 2.0.2
+## 📦 Как скачать и установить NanoPlayer 2.0.3
 
 ### Вариант 1 — npm
 
 После подтверждения публикации нужной сборки:
 
 ```bash
-npm install nanoplayer@2.0.2
+npm install nanoplayer@2.0.3
 ```
 
 Проверить опубликованную версию:
 
 ```bash
 npm view nanoplayer version
-npm view nanoplayer@2.0.2 dist.tarball
+npm view nanoplayer@2.0.3 dist.tarball
 ```
 
 ### Вариант 2 — исходный код GitHub
@@ -150,7 +150,7 @@ npm install
 npm run build
 ```
 
-Чтобы получить **именно код релиза 2.0.2**, выберите тег или ветку с этим релизом, если они созданы. Иначе клонируется текущая основная ветка.
+Чтобы получить **именно код релиза 2.0.3**, выберите тег или ветку с этим релизом, если они созданы. Иначе клонируется текущая основная ветка.
 
 ### Вариант 3 — локальный npm-архив
 
@@ -164,7 +164,7 @@ npm pack
 Затем в своём приложении:
 
 ```bash
-npm install /путь/к/nanoplayer-2.0.2.tgz
+npm install /путь/к/nanoplayer-2.0.3.tgz
 ```
 
 ## ⚡ Vanilla JavaScript
@@ -213,12 +213,12 @@ export default function App() {
 
 ## 🌐 CDN — без сборщика
 
-Если опубликованный архив `2.0.2` содержит соответствующие файлы `dist/`:
+Если опубликованный архив `2.0.3` содержит соответствующие файлы `dist/`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.2/dist/nanoplayer.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.3/dist/nanoplayer.css">
 <div id="player"></div>
-<script src="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.2/dist/nanoplayer.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.3/dist/nanoplayer.umd.js"></script>
 <script>
   new NanoPlayer('#player', {
     src: '/video.mp4',
@@ -228,7 +228,7 @@ export default function App() {
 </script>
 ```
 
-ESM: `https://cdn.jsdelivr.net/npm/nanoplayer@2.0.2/dist/nanoplayer.es.js`.
+ESM: `https://cdn.jsdelivr.net/npm/nanoplayer@2.0.3/dist/nanoplayer.es.js`.
 
 Если новая сборка ещё не опубликована, используйте локальные `dist/nanoplayer.css` и `dist/nanoplayer.umd.js` после `npm run build`.
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1026,50:176BDB,100:8B5CF6&height=180&section=header&text=NanoPlayer%202.0.2&fontSize=42&fontColor=ffffff&animation=fadeIn" alt="NanoPlayer 2.0.2" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1026,50:176BDB,100:8B5CF6&height=180&section=header&text=NanoPlayer%202.0.3&fontSize=42&fontColor=ffffff&animation=fadeIn" alt="NanoPlayer 2.0.3" />
 
 ### 🎬 Small player. Big atmosphere.
 
@@ -17,7 +17,7 @@ A modern HTML5 video player powered by Vanilla JavaScript, with a dedicated Reac
 
 </div>
 
-> **NanoPlayer 2.0.2 is the version described by this repository.** Before installing from npm, verify that `2.0.2` has been published: `npm view nanoplayer@2.0.2 version`. Confirm the published package includes the features and entry points you need.
+> **NanoPlayer 2.0.3 is the version described by this repository.** Before installing from npm, verify that `2.0.3` has been published: `npm view nanoplayer@2.0.3 version`. Confirm the published package includes the features and entry points you need.
 
 ## 🖼️ Preview
 
@@ -104,21 +104,21 @@ On the NanoPlayer **Demo page**, the header **EN / RU** switch changes both the 
 
 > Language support requires a NanoPlayer build that includes the `language`, `setLanguage()`, and `updateOptions()` implementation. Check the contents of the npm/CDN version before relying on these APIs.
 
-## 📦 Download & install NanoPlayer 2.0.2
+## 📦 Download & install NanoPlayer 2.0.3
 
 ### Option 1 — npm
 
 Once the updated package is confirmed as published:
 
 ```bash
-npm install nanoplayer@2.0.2
+npm install nanoplayer@2.0.3
 ```
 
 Check the registry:
 
 ```bash
 npm view nanoplayer version
-npm view nanoplayer@2.0.2 dist.tarball
+npm view nanoplayer@2.0.3 dist.tarball
 ```
 
 ### Option 2 — GitHub source
@@ -130,7 +130,7 @@ npm install
 npm run build
 ```
 
-To obtain the **exact 2.0.2 source**, check out the matching release tag or branch if available. Cloning without a checkout uses the repository's current default branch.
+To obtain the **exact 2.0.3 source**, check out the matching release tag or branch if available. Cloning without a checkout uses the repository's current default branch.
 
 ### Option 3 — local npm tarball
 
@@ -144,7 +144,7 @@ npm pack
 Then, inside your application:
 
 ```bash
-npm install /path/to/nanoplayer-2.0.2.tgz
+npm install /path/to/nanoplayer-2.0.3.tgz
 ```
 
 ## ⚡ Vanilla JavaScript
@@ -193,12 +193,12 @@ For Next.js, place `'use client'` at the top of the client component. Access the
 
 ## 🌐 CDN / plain HTML
 
-If the published `2.0.2` tarball contains the expected `dist/` files:
+If the published `2.0.3` tarball contains the expected `dist/` files:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.2/dist/nanoplayer.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.3/dist/nanoplayer.css">
 <div id="player"></div>
-<script src="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.2/dist/nanoplayer.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.3/dist/nanoplayer.umd.js"></script>
 <script>
   new NanoPlayer('#player', {
     src: '/video.mp4',
@@ -208,7 +208,7 @@ If the published `2.0.2` tarball contains the expected `dist/` files:
 </script>
 ```
 
-ESM URL: `https://cdn.jsdelivr.net/npm/nanoplayer@2.0.2/dist/nanoplayer.es.js`.
+ESM URL: `https://cdn.jsdelivr.net/npm/nanoplayer@2.0.3/dist/nanoplayer.es.js`.
 
 If the updated package is not published yet, serve `dist/nanoplayer.css` and `dist/nanoplayer.umd.js` locally after `npm run build`.
 
