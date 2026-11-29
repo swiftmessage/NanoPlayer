@@ -3,7 +3,7 @@ test('demo controls, themes, responsive layout and screenshot', async ({ page },
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.demoPlayer, null, { polling: 100, timeout: 5000 });
   await expect(page.locator('.nano-player')).toBeVisible();
-  await page.getByRole('button', { name: 'gold', exact: true }).click();
+  await page.locator('#themes button[data-theme="gold"]').click();
   await expect(page.locator('.nano-player')).toHaveAttribute('data-theme', 'gold');
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await expect(page.getByLabel('Playback speed')).toBeVisible();
