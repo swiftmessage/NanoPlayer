@@ -84,8 +84,5 @@
     "nanoplayer"
   ],
   "author": "SWIFTMESSAGE",
-  "license": "Apache-2.0",
-  "dependencies": {
-    "nanoplayer": "file:nanoplayer-2.0.0.tgz"
-  }
+  "license": "Apache-2.0"
 }
