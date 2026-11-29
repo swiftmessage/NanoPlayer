@@ -13,6 +13,8 @@ A modern HTML5 video player powered by Vanilla JavaScript, with a dedicated Reac
 
 **English** · [Русский](README.ru.md)
 
+[![Live Demo](https://img.shields.io/badge/▶_Live_Demo-176BDB?style=for-the-badge&logo=githubpages&logoColor=white)](https://swiftmessage.github.io/NanoPlayer/)
+
 </div>
 
 > **NanoPlayer 2.0.2 is the version described by this repository.** Before installing from npm, verify that `2.0.2` has been published: `npm view nanoplayer@2.0.2 version`. Confirm the published package includes the features and entry points you need.
