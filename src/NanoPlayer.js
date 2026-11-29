@@ -80,7 +80,6 @@ export default class NanoPlayer {
   t(key) { return messages[this.options.language]?.[key] || messages.en[key] || key; }
   setLanguage(language) {
     const next = language === 'ru' ? 'ru' : 'en';
-    if (this.options.language === next && this.languageInitialized) return;
     this.options.language = next;
     this.languageInitialized = true;
     this.wrapper.lang = next;
