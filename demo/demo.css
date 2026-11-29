@@ -552,3 +552,32 @@ footer a {
     transition: none !important;
   }
 }
+
+
+/* Demo language switcher */
+.language-switch {
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid #44445f;
+  border-radius: 10px;
+  background: #17192a;
+  flex-shrink: 0;
+}
+.language-switch button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #b6b9d1;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.language-switch button[aria-pressed="true"] {
+  background: #7774d8;
+  color: white;
+}
+@media (max-width: 540px) {
+  .language-switch button { padding: 6px 8px; }
+}
