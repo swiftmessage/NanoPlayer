@@ -62,3 +62,18 @@ test('real video play, pause, seek, captions, source switch and teardown', async
   await page.evaluate(() => window.demoPlayer.destroy());
   await expect(page.locator('video')).toHaveCount(0);
 });
+
+// The demo's language switch must translate both the page and the embedded player.
+test('demo language switch synchronizes the player and persists the selection', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => !!window.demoPlayer);
+  await page.locator('[data-lang="ru"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await expect(page.locator('.nano-player')).toHaveAttribute('lang', 'ru');
+  await expect(page.locator('.nano-player').getByRole('button', { name: 'Настройки' })).toBeVisible();
+  await page.reload();
+  await page.waitForFunction(() => !!window.demoPlayer);
+  await expect(page.locator('.nano-player')).toHaveAttribute('lang', 'ru');
+  await page.locator('[data-lang="en"]').click();
+  await expect(page.locator('.nano-player').getByRole('button', { name: 'Settings' })).toBeVisible();
+});

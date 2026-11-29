@@ -1,6 +1,6 @@
 {
   "name": "nanoplayer",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Accessible, themeable HTML5 video player with an optional React adapter",
   "type": "module",
   "main": "./dist/nanoplayer.umd.cjs",
@@ -25,7 +25,6 @@
   "files": [
     "dist",
     "README.ru.md",
-    "PUBLISHING.md",
     "CHANGELOG.md"
   ],
   "sideEffects": [
@@ -85,5 +84,8 @@
     "nanoplayer"
   ],
   "author": "SWIFTMESSAGE",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "dependencies": {
+    "nanoplayer": "file:nanoplayer-2.0.0.tgz"
+  }
 }

@@ -155,6 +155,9 @@ const themeNames = {
 let currentLanguage = localStorage.getItem('nanoplayer-demo-language') === 'ru' ? 'ru' : 'en';
 function applyLanguage(language) {
   currentLanguage = language;
+  // Keep the embedded player in sync with the website's language selector.
+  // On initial load this function runs after the player has been created.
+  if (typeof player !== 'undefined') player.setLanguage(language);
   document.documentElement.lang = language;
   document.title = language === 'ru' ? 'NanoPlayer · Создан для момента' : 'NanoPlayer · Made for the moment';
   document.querySelector('meta[name="description"]').content = language === 'ru'
@@ -207,6 +210,7 @@ const sources = {
 };
 const player = new NanoPlayer('#player', {
   sources: sources.flower,
+  language: currentLanguage,
   poster: import.meta.env.BASE_URL + 'poster.svg',
   name: 'Small wonders · A closer look',
   tracks: [

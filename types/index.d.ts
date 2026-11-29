@@ -43,6 +43,7 @@ export interface Options {
   name?: string;
   poster?: string | null;
   theme?: Theme;
+  language?: 'en' | 'ru';
   controls?: boolean;
   autoplay?: boolean;
   muted?: boolean;
@@ -98,6 +99,7 @@ export default class NanoPlayer {
   skip(seconds: number): void;
   frame(direction?: number): void;
   setVolume(value: number): void;
+  setLanguage(language: 'en' | 'ru'): void;
   setPlaybackRate(rate: number): void;
   toggleMute(): void;
   restart(): Promise<void>;

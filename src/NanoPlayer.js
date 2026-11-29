@@ -4,6 +4,7 @@ const defaults = {
   src: '',
   name: '',
   theme: 'dark',
+  language: 'en',
   controls: true,
   volume: 1,
   playbackRate: 1,
@@ -13,12 +14,44 @@ const defaults = {
   playbackRates: [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4],
 };
 
+const messages = {
+  en: {
+    player: 'Video player', playVideo: 'Play video', buffering: 'Buffering',
+    retry: 'Retry playback', seek: 'Seek', play: 'Play', pause: 'Pause',
+    mute: 'Mute', unmute: 'Unmute', volume: 'Volume', back: 'Back 10 seconds',
+    settings: 'Settings', speed: 'Playback speed', quality: 'Quality',
+    subtitles: 'Subtitles', audio: 'Audio track', chapter: 'Chapter',
+    interval: 'Seek interval', seconds: 'seconds', repeat: 'Repeat video',
+    restart: 'Restart video', toggleSubtitles: 'Toggle subtitles',
+    pip: 'Picture in picture', fullscreen: 'Fullscreen', theater: 'Theater mode',
+    off: 'Off', complete: 'Playback complete',
+    failed: 'This video could not be played. Check the source or try again.',
+    hlsUnavailable: 'HLS is unavailable. Supply hls.js through the hls option.',
+    hlsFailed: 'HLS playback failed'
+  },
+  ru: {
+    player: 'Видеоплеер', playVideo: 'Воспроизвести видео', buffering: 'Загрузка',
+    retry: 'Повторить попытку', seek: 'Перемотка', play: 'Воспроизвести',
+    pause: 'Пауза', mute: 'Выключить звук', unmute: 'Включить звук',
+    volume: 'Громкость', back: 'Назад на 10 секунд',
+    settings: 'Настройки', speed: 'Скорость воспроизведения', quality: 'Качество',
+    subtitles: 'Субтитры', audio: 'Аудиодорожка', chapter: 'Глава',
+    interval: 'Шаг перемотки', seconds: 'секунд', repeat: 'Повторять видео',
+    restart: 'Начать сначала', toggleSubtitles: 'Переключить субтитры',
+    pip: 'Картинка в картинке', fullscreen: 'Полный экран', theater: 'Режим кинотеатра',
+    off: 'Выключено', complete: 'Воспроизведение завершено',
+    failed: 'Не удалось воспроизвести видео. Проверьте источник или попробуйте ещё раз.',
+    hlsUnavailable: 'HLS недоступен. Передайте hls.js через параметр hls.',
+    hlsFailed: 'Ошибка воспроизведения HLS'
+  }
+};
 /** Independent HTML5 player. Importing this module never accesses the DOM. */
 export default class NanoPlayer {
   constructor(target, options = {}) {
     this.container = typeof target === 'string' ? document.querySelector(target) : target;
     if (!this.container) throw new Error('NanoPlayer: container not found');
     this.options = { ...defaults, ...options };
+    this.options.language = this.options.language === 'ru' ? 'ru' : 'en';
     this.listeners = [];
     this.events = new Map();
     this.plugins = new Map();
@@ -27,7 +60,8 @@ export default class NanoPlayer {
     this.wrapper = el('div', 'nano-player');
     this.wrapper.tabIndex = 0;
     this.wrapper.setAttribute('role', 'region');
-    this.wrapper.setAttribute('aria-label', options.name || 'Video player');
+    this.wrapper.setAttribute('aria-label', options.name || this.t('player'));
+    this.wrapper.lang = this.options.language;
     this.video = el('video');
     this.video.playsInline = true;
     this.video.preload = 'metadata';
@@ -43,6 +77,57 @@ export default class NanoPlayer {
       throw error;
     }
   }
+  t(key) { return messages[this.options.language]?.[key] || messages.en[key] || key; }
+  setLanguage(language) {
+    const next = language === 'ru' ? 'ru' : 'en';
+    if (this.options.language === next && this.languageInitialized) return;
+    this.options.language = next;
+    this.languageInitialized = true;
+    this.wrapper.lang = next;
+    this.wrapper.setAttribute('aria-label', this.options.name || this.t('player'));
+    const controls = [
+      [this.bigPlay, 'playVideo'], [this.settingsBtn, 'settings'],
+      [this.captionBtn, 'toggleSubtitles'], [this.pipBtn, 'pip'],
+      [this.fullscreenBtn, 'fullscreen']
+    ];
+    for (const [button, key] of controls) {
+      button.title = this.t(key);
+      button.setAttribute('aria-label', this.t(key));
+    }
+    const back = this.playBtn.nextElementSibling;
+    if (back) { back.title = this.t('back'); back.setAttribute('aria-label', this.t('back')); }
+    const theater = this.settingsBtn.nextElementSibling;
+    if (theater) { theater.title = this.t('theater'); theater.setAttribute('aria-label', this.t('theater')); }
+    const retry = this.errorBox.querySelector('button');
+    if (retry) { retry.title = this.t('retry'); retry.setAttribute('aria-label', this.t('retry')); }
+    const restart = this.settings.querySelector('button');
+    if (restart) { restart.title = this.t('restart'); restart.setAttribute('aria-label', this.t('restart')); }
+    this.spinner.setAttribute('aria-label', this.t('buffering'));
+    this.progress.setAttribute('aria-label', this.t('seek'));
+    this.volumeSlider.setAttribute('aria-label', this.t('volume'));
+    this.playBtn.title = this.t(this.video.paused ? 'play' : 'pause');
+    this.playBtn.setAttribute('aria-label', this.playBtn.title);
+    this.muteBtn.title = this.t(this.video.muted ? 'unmute' : 'mute');
+    this.muteBtn.setAttribute('aria-label', this.muteBtn.title);
+    const keys = ['speed','quality','subtitles','audio','chapter','interval'];
+    this.settings.querySelectorAll('label').forEach((label, index) => {
+      if (index < keys.length) {
+        const control = label.querySelector('select');
+        if (control) {
+          label.firstChild.textContent = this.t(keys[index]);
+          control.setAttribute('aria-label', this.t(keys[index]));
+        }
+      } else if (label.contains(this.loopInput)) {
+        label.firstChild.textContent = this.t('repeat');
+      }
+    });
+    const skip = this.skipSelect.value;
+    this.fillSelect(this.skipSelect, [5, 10, 30].map(v => [v, `${v} ${this.t('seconds')}`]));
+    this.skipSelect.value = skip;
+    for (const option of this.captionSelect.options) {
+      if (option.value === '-1') option.textContent = this.t('off');
+    }
+  }
   listen(target, event, fn, opts) {
     target.addEventListener(event, fn, opts);
     this.listeners.push(() => target.removeEventListener(event, fn, opts));
@@ -51,6 +136,7 @@ export default class NanoPlayer {
     const button = el('button', 'nano-icon');
     button.type = 'button';
     button.title = label;
+    button.dataset.nanoLabel = label;
     button.setAttribute('aria-label', label);
     button.append(icon(glyph));
     this.listen(button, 'click', () => {
@@ -62,10 +148,10 @@ export default class NanoPlayer {
   }
   buildUI() {
     this.title = el('div', 'nano-title');
-    this.bigPlay = this.button('Play video', 'play', () => this.play());
+    this.bigPlay = this.button(this.t('playVideo'), 'play', () => this.play());
     this.bigPlay.classList.add('nano-big-play');
     this.spinner = el('div', 'nano-spinner');
-    this.spinner.setAttribute('aria-label', 'Buffering');
+    this.spinner.setAttribute('aria-label', this.t('buffering'));
     this.feedback = el('div', 'nano-feedback');
     this.feedback.setAttribute('aria-live', 'polite');
     this.errorBox = el('div', 'nano-error');
@@ -74,7 +160,7 @@ export default class NanoPlayer {
     this.errorText = el('p');
     this.errorBox.append(
       this.errorText,
-      this.button('Retry playback', 'restart', () => this.retry()),
+      this.button(this.t('retry'), 'restart', () => this.retry()),
     );
     this.controls = el('div', 'nano-controls');
     this.timeline = el('div', 'nano-timeline');
@@ -82,7 +168,7 @@ export default class NanoPlayer {
     this.markers = el('div', 'nano-chapters');
     this.progress = el('input', 'nano-progress');
     Object.assign(this.progress, { type: 'range', min: '0', max: '1000', step: '1', value: '0' });
-    this.progress.setAttribute('aria-label', 'Seek');
+    this.progress.setAttribute('aria-label', this.t('seek'));
     this.preview = el('div', 'nano-preview');
     this.preview.hidden = true;
     this.previewImage = el('div', 'nano-preview-image');
@@ -92,51 +178,51 @@ export default class NanoPlayer {
     const row = el('div', 'nano-row');
     const left = el('div', 'nano-left');
     const right = el('div', 'nano-right');
-    this.playBtn = this.button('Play', 'play', () => this.togglePlay());
-    this.muteBtn = this.button('Mute', 'volume', () => this.toggleMute());
+    this.playBtn = this.button(this.t('play'), 'play', () => this.togglePlay());
+    this.muteBtn = this.button(this.t('mute'), 'volume', () => this.toggleMute());
     this.volumeSlider = el('input', 'nano-volume');
     Object.assign(this.volumeSlider, { type: 'range', min: '0', max: '1', step: '.01' });
-    this.volumeSlider.setAttribute('aria-label', 'Volume');
+    this.volumeSlider.setAttribute('aria-label', this.t('volume'));
     this.timeDisplay = el('span', 'nano-time', '0:00 / 0:00');
     left.append(
       this.playBtn,
-      this.button('Back 10 seconds', 'back', () => this.skip(-10)),
+      this.button(this.t('back'), 'back', () => this.skip(-10)),
       this.muteBtn,
       this.volumeSlider,
       this.timeDisplay,
     );
-    this.settingsBtn = this.button('Settings', 'settings', () => this.toggleSettings());
+    this.settingsBtn = this.button(this.t('settings'), 'settings', () => this.toggleSettings());
     this.settingsBtn.setAttribute('aria-expanded', 'false');
     this.settings = el('div', 'nano-settings');
     this.settings.hidden = true;
-    this.speedSelect = this.select('Playback speed', (rate) => this.setPlaybackRate(rate));
-    this.qualitySelect = this.select('Quality', (value) => this.setQuality(Number(value)));
-    this.captionSelect = this.select('Subtitles', (value) => this.setSubtitle(Number(value)));
-    this.audioSelect = this.select('Audio track', (value) => this.setAudioTrack(Number(value)));
-    this.chapterSelect = this.select('Chapter', (value) => this.seek(Number(value)));
-    this.skipSelect = this.select('Seek interval', (value) => {
+    this.speedSelect = this.select(this.t('speed'), (rate) => this.setPlaybackRate(rate));
+    this.qualitySelect = this.select(this.t('quality'), (value) => this.setQuality(Number(value)));
+    this.captionSelect = this.select(this.t('subtitles'), (value) => this.setSubtitle(Number(value)));
+    this.audioSelect = this.select(this.t('audio'), (value) => this.setAudioTrack(Number(value)));
+    this.chapterSelect = this.select(this.t('chapter'), (value) => this.seek(Number(value)));
+    this.skipSelect = this.select(this.t('interval'), (value) => {
       this.options.seekStep = Number(value);
     });
     this.fillSelect(
       this.skipSelect,
-      [5, 10, 30].map((v) => [v, `${v} seconds`]),
+      [5, 10, 30].map((v) => [v, `${v} ${this.t('seconds')}`]),
     );
     this.loopInput = el('input');
     this.loopInput.type = 'checkbox';
-    const loopLabel = el('label', '', 'Repeat video');
+    const loopLabel = el('label', '', this.t('repeat'));
     loopLabel.append(this.loopInput);
     this.settings.append(loopLabel);
     this.listen(this.loopInput, 'change', () => {
       this.video.loop = this.loopInput.checked;
     });
-    this.settings.append(this.button('Restart video', 'restart', () => this.restart()));
-    this.captionBtn = this.button('Toggle subtitles', 'captions', () => this.toggleSubtitles());
-    this.pipBtn = this.button('Picture in picture', 'pip', () => this.togglePiP());
-    this.fullscreenBtn = this.button('Fullscreen', 'fullscreen', () => this.toggleFullscreen());
+    this.settings.append(this.button(this.t('restart'), 'restart', () => this.restart()));
+    this.captionBtn = this.button(this.t('toggleSubtitles'), 'captions', () => this.toggleSubtitles());
+    this.pipBtn = this.button(this.t('pip'), 'pip', () => this.togglePiP());
+    this.fullscreenBtn = this.button(this.t('fullscreen'), 'fullscreen', () => this.toggleFullscreen());
     right.append(
       this.captionBtn,
       this.settingsBtn,
-      this.button('Theater mode', 'theater', () => this.toggleTheater()),
+      this.button(this.t('theater'), 'theater', () => this.toggleTheater()),
       this.pipBtn,
       this.fullscreenBtn,
     );
@@ -203,12 +289,12 @@ export default class NanoPlayer {
         if (['playing', 'canplay', 'seeked', 'pause', 'ended'].includes(event))
           this.wrapper.classList.remove('is-loading');
         this.playBtn.replaceChildren(icon(v.paused ? 'play' : 'pause'));
-        this.playBtn.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
+        this.playBtn.setAttribute('aria-label', v.paused ? this.t('play') : this.t('pause'));
         this.bigPlay.tabIndex = v.paused ? 0 : -1;
         this.bigPlay.setAttribute('aria-hidden', String(!v.paused));
         this.volumeSlider.value = String(v.muted ? 0 : v.volume);
         this.muteBtn.replaceChildren(icon(v.muted || !v.volume ? 'mute' : 'volume'));
-        this.muteBtn.setAttribute('aria-label', v.muted ? 'Unmute' : 'Mute');
+        this.muteBtn.setAttribute('aria-label', v.muted ? this.t('unmute') : this.t('mute'));
         this.speedSelect.value = String(v.playbackRate);
         this.updateTime();
         if (event === 'volumechange' && this.options.persistVolume) {
@@ -237,7 +323,7 @@ export default class NanoPlayer {
                 : undefined,
         );
         if (event === 'ended') {
-          this.announce('Playback complete');
+          this.announce(this.t('complete'));
           if (!v.loop) this.next();
         }
       });
@@ -245,7 +331,7 @@ export default class NanoPlayer {
     this.listen(v, 'error', () =>
       this.showError(
         new Error(
-          v.error?.message || 'This video could not be played. Check the source or try again.',
+          v.error?.message || this.t('failed'),
         ),
       ),
     );
@@ -454,6 +540,7 @@ export default class NanoPlayer {
     );
     const previous = this.options;
     this.options = { ...previous, ...options };
+    if ('language' in options) this.setLanguage(options.language);
     const o = this.options;
     this.wrapper.dataset.theme = o.theme;
     this.title.textContent = o.name || '';
@@ -521,7 +608,7 @@ export default class NanoPlayer {
       });
       this.video.append(node);
     });
-    this.fillSelect(this.captionSelect, [[-1, 'Off'], ...tracks.map((t, i) => [i, t.label])]);
+    this.fillSelect(this.captionSelect, [[-1, this.t('off')], ...tracks.map((t, i) => [i, t.label])]);
     this.captionSelect.value = String(tracks.findIndex((t) => t.default));
     this.captionBtn.hidden = !tracks.length;
     this.captionSelect.parentElement.hidden = !tracks.length;
@@ -580,7 +667,7 @@ export default class NanoPlayer {
     if (hlsSource && !this.video.canPlayType('application/vnd.apple.mpegurl')) {
       const Hls = this.options.hls;
       if (!Hls?.isSupported()) {
-        this.showError(new Error('HLS is unavailable. Supply hls.js through the hls option.'));
+        this.showError(new Error(this.t('hlsUnavailable')));
         return;
       }
       this.video.removeAttribute('src');
@@ -590,7 +677,7 @@ export default class NanoPlayer {
       this.hls.loadSource(url);
       this.hls.on(Hls.Events.ERROR, (_, data) => {
         if (data.fatal && id === this.sourceId)
-          this.showError(new Error(data.details || 'HLS playback failed'));
+          this.showError(new Error(data.details || this.t('hlsFailed')));
       });
       this.hls.on(Hls.Events.MANIFEST_PARSED, () => {
         if (id === this.sourceId) this.refreshAudio();
