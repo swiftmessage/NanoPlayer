@@ -42,14 +42,8 @@ Demo media: [MDN flower (CC0)](https://interactive-examples.mdn.mozilla.net/medi
 ## Installation
 
 ```sh
-# Existing public release (0.1.7, legacy API):
+# Existing public release (2.0.1, legacy API):
 npm install nanoplayer
-
-# Try this unpublished release from a local checkout:
-npm install
-npm pack
-# In your consuming application:
-npm install /absolute/path/to/nanoplayer-2.0.0.tgz
 ```
 
 ## CDN / plain HTML
@@ -57,13 +51,13 @@ npm install /absolute/path/to/nanoplayer-2.0.0.tgz
 The **currently published legacy** release has these pinned paths. It does not contain the 2.0 React adapter or themes:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanoplayer@0.1.7/dist/nanoplayer.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.1/dist/nanoplayer.css">
 <div id="player"></div>
-<script src="https://cdn.jsdelivr.net/npm/nanoplayer@0.1.7/dist/nanoplayer.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nanoplayer@2.0.1/dist/nanoplayer.umd.js"></script>
 <script>new NanoPlayer('#player', { src: '/video.mp4' });</script>
 ```
 
-Legacy ESM: `https://cdn.jsdelivr.net/npm/nanoplayer@0.1.7/dist/nanoplayer.es.js`.
+Legacy ESM: `https://cdn.jsdelivr.net/npm/nanoplayer@2.0.1/dist/nanoplayer.es.js`.
 
 For **this 2.0 build**, serve the output locally over HTTP:
 
