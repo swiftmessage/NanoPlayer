@@ -1,0 +1,56 @@
+# Changed files
+
+NanoPlayer 2.0 modernization. LICENSE is unchanged.
+
+- `.github/workflows/ci.yml`
+- `.github/workflows/pages.yml`
+- `.github/workflows/release.yml`
+- `.gitignore`
+- `.prettierrc.json`
+- `CHANGELOG.md`
+- `CONTRIBUTING.md`
+- `PUBLISHING.md`
+- `README.ru.md`
+- `demo/demo.css`
+- `demo/main.js`
+- `dist/index.d.ts`
+- `dist/nanoplayer.umd.cjs`
+- `dist/react.cjs`
+- `dist/react.d.ts`
+- `dist/react.js`
+- `docs/VALIDATION.md`
+- `index.html`
+- `package-lock.json`
+- `playwright.config.js`
+- `public/captions.vtt`
+- `public/poster.svg`
+- `scripts/build.mjs`
+- `src/icons.js`
+- `src/react.js`
+- `src/utils.js`
+- `test/browser/demo.spec.js`
+- `test/fixtures/README.md`
+- `test/package.mjs`
+- `test/player.test.js`
+- `test/react.test.js`
+- `test/setup.js`
+- `test/tsconfig.json`
+- `test/types.tsx`
+- `types/index.d.ts`
+- `types/react.d.ts`
+- `vite.demo.config.js`
+- `vitest.config.js`
+- `README.md`
+- `dist/nanoplayer.css`
+- `dist/nanoplayer.es.js`
+- `dist/nanoplayer.umd.js`
+- `package.json`
+- `src/NanoPlayer.js`
+- `src/index.js`
+- `src/style.css`
+- `test/demo.html`
+- `vite.config.js`
+- `docs/demo-chromium.png`
+- `docs/demo-mobile.png`
+- `test/fixtures/flower.mp4`
+- `docs/CHANGED_FILES.md`

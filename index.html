@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="NanoPlayer — a small video player with a cinematic point of view."
+    />
+    <title>NanoPlayer · Made for the moment</title>
+    <link rel="stylesheet" href="/demo/demo.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#"
+        ><span class="brand-mark">▷</span> nano<span>player</span><sup>2.0</sup></a
+      >
+      <nav>
+        <a href="#playground">Playground</a><a href="#developers">Developers</a
+        ><a href="https://github.com/swiftmessage/NanoPlayer">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">OPEN SOURCE. ENDLESS POSSIBILITIES.</div>
+        <h1>Small player.<br /><span>Big atmosphere.</span></h1>
+        <p>
+          Your videos deserve a better stage. A lightweight, beautifully<br class="desktop" />
+          considered player for the modern web.
+        </p>
+        <div class="hero-actions">
+          <a class="primary" href="#playground">Explore the player</a
+          ><a class="secondary" href="#developers">Start building <span>⌘</span></a>
+        </div>
+        <div class="hero-note">
+          Vanilla JavaScript <i>·</i> React ready <i>·</i> Your design, your rules
+        </div>
+      </section>
+      <section id="playground" class="playground">
+        <div class="section-top">
+          <div>
+            <span class="eyebrow">THE PLAYGROUND</span>
+            <h2>Press play. Make it yours.</h2>
+          </div>
+          <span class="release">2.0 · local preview</span>
+        </div>
+        <div class="demo-grid">
+          <div class="stage">
+            <div id="player"></div>
+            <div class="stage-caption">
+              <span><strong>Small wonders</strong><br />Sample footage · MDN / CC0</span
+              ><span>HTML5 VIDEO <b>↗</b></span>
+            </div>
+          </div>
+          <aside>
+            <div class="panel-heading">Your player, remixed.<span>LIVE CONFIGURATION</span></div>
+            <fieldset>
+              <legend>Color story</legend>
+              <div id="themes" class="themes"></div>
+            </fieldset>
+            <label class="field"
+              >Video source<select id="source">
+                <option value="flower">Flower · MP4 + WebM</option>
+                <option value="bunny">Big Buck Bunny · MP4</option>
+              </select></label
+            >
+            <div class="toggle">
+              <label for="loop">Repeat video</label><input id="loop" type="checkbox" />
+            </div>
+            <div class="toggle">
+              <label for="subtitles">Show demo captions</label
+              ><input id="subtitles" type="checkbox" />
+            </div>
+            <div class="toggle">
+              <label for="controls">Show controls</label
+              ><input id="controls" type="checkbox" checked />
+            </div>
+            <div class="panel-foot">
+              Every detail, in your control.<br />Try <kbd>K</kbd> to play and <kbd>F</kbd> for
+              fullscreen.
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="features">
+        <article>
+          <span class="feature-icon">◇</span>
+          <h3>Less weight. More video.</h3>
+          <p>No runtime dependencies in the core. HLS and React join only when you need them.</p>
+        </article>
+        <article>
+          <span class="feature-icon">◉</span>
+          <h3>Made to feel like yours.</h3>
+          <p>
+            Six complete palettes, scoped styles and CSS variables. A natural fit for your product.
+          </p>
+        </article>
+        <article>
+          <span class="feature-icon">⌘</span>
+          <h3>Thoughtful by default.</h3>
+          <p>
+            Keyboard shortcuts, captions, touch seeking and reduced motion. Small details that
+            matter.
+          </p>
+        </article>
+      </section>
+      <section id="developers" class="developers">
+        <div>
+          <span class="eyebrow">A BETTER DEVELOPER EXPERIENCE</span>
+          <h2>A few lines.<br />A whole new experience.</h2>
+          <p>
+            One familiar API, wherever you build.<br />Pick your stack and get to the good part.
+          </p>
+          <a href="https://github.com/swiftmessage/NanoPlayer#readme">Read the documentation ↗</a>
+          <p class="release-note">
+            This is the unpublished 2.0 preview. Install a local tarball to try the new API. npm
+            currently serves 0.1.7.
+          </p>
+          <a href="https://www.npmjs.com/package/nanoplayer" class="npm-link"
+            >View package on npm ↗</a
+          >
+        </div>
+        <div class="code-panel">
+          <div class="code-top">
+            <div class="tabs" role="tablist" aria-label="Integration">
+              <button role="tab" aria-selected="true" data-code="js">JavaScript</button
+              ><button role="tab" aria-selected="false" data-code="react">React</button
+              ><button role="tab" aria-selected="false" data-code="cdn">HTML</button>
+            </div>
+            <button id="copy" aria-label="Copy code">Copy</button>
+          </div>
+          <pre><code id="code"></code></pre>
+          <div class="code-foot">Simple to start. Ready to extend.</div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#">▷ nanoplayer</a
+      ><span>Built with care by <a href="https://www.swiftmessage.org">SWIFTMESSAGE</a></span
+      ><span>Apache-2.0 · Open source, always.</span>
+    </footer>
+    <script type="module" src="/demo/main.js"></script>
+  </body>
+</html>

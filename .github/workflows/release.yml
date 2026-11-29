@@ -1,0 +1,36 @@
+name: Publish npm (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact reviewed package.json version to publish
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - name: Verify requested version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: node -e "if(require('./package.json').version !== process.env.RELEASE_VERSION) process.exit(1)"
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:types
+      - run: npm run test:package
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm pack --dry-run
+      - run: npm publish --access public --provenance

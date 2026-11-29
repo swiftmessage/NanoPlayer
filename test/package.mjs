@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import vm from 'node:vm';
+const { default: Player } = await import('nanoplayer');
+assert.equal(typeof Player, 'function');
+const { NanoPlayer } = await import('nanoplayer/react');
+assert.ok(NanoPlayer);
+const require = createRequire(import.meta.url);
+assert.equal(typeof require('nanoplayer'), 'function');
+assert.ok(require('nanoplayer/react').NanoPlayer);
+const context = {};
+vm.runInNewContext(await readFile('dist/nanoplayer.umd.js', 'utf8'), context);
+assert.equal(typeof context.NanoPlayer, 'function');
+const css = await readFile(require.resolve('nanoplayer/dist/nanoplayer.css'), 'utf8');
+assert.ok(css.includes('nano-player'));
+assert.ok(!(await readFile('dist/nanoplayer.es.js', 'utf8')).includes('react'));
+console.log('PASS: ESM, CJS, React SSR import, UMD global, CSS export, React-free core');
