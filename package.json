@@ -1,25 +1,89 @@
 {
   "name": "nanoplayer",
-  "version": "0.1.7",
-  "description": "NanoPlayer — lightweight vanilla JavaScript video player",
-  "main": "dist/nanoplayer.umd.js",
-  "module": "dist/nanoplayer.es.js",
+  "version": "2.0.0",
+  "description": "Accessible, themeable HTML5 video player with an optional React adapter",
+  "type": "module",
+  "main": "./dist/nanoplayer.umd.cjs",
+  "module": "./dist/nanoplayer.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/nanoplayer.es.js",
+      "require": "./dist/nanoplayer.umd.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./dist/nanoplayer.css": "./dist/nanoplayer.css",
+    "./dist/nanoplayer.es.js": "./dist/nanoplayer.es.js",
+    "./dist/nanoplayer.umd.js": "./dist/nanoplayer.umd.js",
+    "./package.json": "./package.json"
+  },
   "files": [
-    "dist"
+    "dist",
+    "README.ru.md",
+    "PUBLISHING.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
   ],
   "scripts": {
-    "build": "vite build"
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/build.mjs",
+    "build:demo": "vite build --config vite.demo.config.js",
+    "test": "vitest run",
+    "test:types": "tsc -p test/tsconfig.json",
+    "test:package": "node test/package.mjs",
+    "test:e2e": "playwright test",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test && npm run test:types && npm run test:package"
   },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.10.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^7.3.1",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swiftmessage/NanoPlayer.git"
+  },
+  "homepage": "https://github.com/swiftmessage/NanoPlayer#readme",
+  "bugs": "https://github.com/swiftmessage/NanoPlayer/issues",
   "keywords": [
     "video",
     "player",
     "html5",
-    "vanilla-js",
-    "nano"
+    "react",
+    "typescript",
+    "hls",
+    "nanoplayer"
   ],
   "author": "SWIFTMESSAGE",
-  "license": "MIT",
-  "devDependencies": {
-    "vite": "^7.3.1"
-  }
+  "license": "Apache-2.0"
 }
